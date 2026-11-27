@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APK 1 BD - Official App Store</title>
+<style id="appStyle">
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
+
+:root {
+    --primary: #007bff; --primary-dark: #0056b3; --bg: #f8f9fa; --text: #333;
+    --danger: #dc3545; --success: #28a745; --warning: #ffc107; --chrome: #4285F4;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--text); }
+
+header { background: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.08); position: sticky; top: 0; z-index: 100; }
+.logo-container { display: flex; align-items: center; min-height: 40px; }
+.logo-container img { height: 40px; max-width: 220px; object-fit: contain; }
+.logo-text { font-size: 22px; font-weight: 700; color: var(--primary); }
+
+.notice-container { background: #fff; padding: 10px 15px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,.03); }
+.notice-scroll, .notice-static { padding: 10px 15px; border-radius: 8px; font-weight: 600; font-size: 14px; display: flex; align-items: center; }
+.notice-scroll { background: #e3f2fd; color: #0d47a1; border: 1px solid #bbdefb; margin-bottom: 8px; overflow: hidden; }
+.notice-static { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+.notice-label { background: var(--primary); color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 12px; margin-right: 10px; white-space: nowrap; }
+.notice-label.teal { background: #17a2b8; }
+.marquee-wrap { overflow: hidden; flex: 1; }
+.marquee-content { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marquee 18s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+.hero-banner { width: 100%; max-height: 220px; object-fit: cover; display: block; margin-bottom: 20px; border-radius: 0 0 15px 15px; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 15px 50px; }
+.search-box { width: 100%; padding: 12px 16px; border: 1px solid #ddd; border-radius: 30px; font-size: 15px; background: #fff; }
+.search-box:focus { outline: none; border-color: var(--primary); }
+.section-title { font-size: 20px; font-weight: 700; margin: 30px 0 15px; border-left: 5px solid var(--primary); padding-left: 10px; color: #222; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+.card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.05); display: flex; flex-direction: column; position: relative; transition: transform .2s; border: 1px solid #f0f0f0; min-width: 0; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,.1); }
+.card img { width: 100%; height: 150px; object-fit: contain; border-bottom: 1px solid #f0f0f0; padding: 10px; }
+.coming-soon-badge { position: absolute; top: 10px; right: 10px; background: var(--danger); color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.card-body { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; text-align: center; }
+.card-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #222; }
+.card-meta { font-size: 12px; color: #777; margin-bottom: 12px; }
+
+.btn { display: block; width: 100%; text-align: center; text-decoration: none; background: var(--primary); color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; }
+.btn:hover { filter: brightness(.92); }
+.btn:disabled { background: #e0e0e0; color: #888; cursor: not-allowed; filter: none; }
+.btn.green { background: var(--success); }
+.btn.chrome { background: var(--chrome); }
+.btn.gray { background: #6c757d; }
+.btn.red { background: var(--danger); }
+.btn.yellow { background: var(--warning); color: #333; }
+.btn.small { width: auto; padding: 7px 14px; font-size: 13px; }
+.btn-link { background: none; border: none; color: var(--primary); cursor: pointer; font-size: 14px; margin-top: 14px; }
+.card .btn { margin-top: auto; font-size: 14px; }
+
+.empty-msg { text-align: center; padding: 40px 20px; color: #888; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 1000; display: flex; justify-content: center; align-items: center; padding: 16px; }
+.modal-content { background: #fff; padding: 25px 20px; border-radius: 16px; width: 100%; max-width: 420px; max-height: 100%; overflow-y: auto; text-align: center; }
+.modal-content h3 { color: var(--primary); font-size: 22px; margin-bottom: 12px; overflow-wrap: anywhere; }
+.admin-message-box { background: #fff3cd; color: #856404; padding: 14px; border-radius: 8px; border: 1px solid #ffeeba; margin-bottom: 14px; font-weight: 600; font-size: 14px; text-align: left; white-space: pre-line; overflow-wrap: anywhere; }
+.install-steps { text-align: left; font-size: 14px; color: #555; margin: 0 0 16px 20px; line-height: 1.7; }
+.modal-content .btn { margin-top: 10px; padding: 13px; }
+
+.setup-warning { background: #f8d7da; color: #721c24; padding: 12px 16px; text-align: center; font-weight: 600; }
+
+/* ===== অ্যাডমিন ===== */
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.panel { background: #fff; padding: 22px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,.08); margin-top: 20px; }
+.login-wrap .panel { width: 100%; max-width: 400px; text-align: center; }
+.panel h2 { color: var(--primary); margin-bottom: 14px; font-size: 20px; }
+form label { display: block; text-align: left; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+form input, form select, form textarea { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; background: #fafafa; }
+form input:focus, form select:focus, form textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
+.hint { font-size: 13px; color: #777; margin: -6px 0 12px; text-align: left; }
+.msg { font-weight: 600; font-size: 14px; margin-top: 12px; color: var(--danger); overflow-wrap: anywhere; }
+.msg.ok { color: var(--success); }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); column-gap: 12px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+.stat { background: #f0f8ff; border: 1px solid #d0e3f7; border-radius: 12px; padding: 14px 6px; text-align: center; }
+.stat strong { display: block; font-size: 26px; color: var(--primary); }
+.stat span { font-size: 13px; color: #666; }
+.tabs { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+.tab { flex: 1; min-width: 110px; background: #fff; border: 1px solid #ddd; border-radius: 30px; padding: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.header-actions { display: flex; gap: 8px; }
+.admin-app-item { display: flex; align-items: center; background: #f9f9f9; padding: 10px; border-radius: 10px; margin-top: 10px; border: 1px solid #eee; flex-wrap: wrap; gap: 10px; }
+.admin-app-item img { width: 48px; height: 48px; object-fit: contain; border-radius: 8px; }
+.admin-app-item .info { flex: 1; min-width: 130px; overflow-wrap: anywhere; }
+.admin-app-item small { color: #777; display: block; }
+.status-badge { font-size: 11px; padding: 2px 9px; border-radius: 12px; background: var(--success); color: #fff; margin-left: 6px; white-space: nowrap; }
+.status-badge.soon { background: var(--danger); }
+.status-badge.hidden-app { background: #6c757d; }
+.actions { display: flex; gap: 8px; }
+.form-buttons { display: grid; gap: 8px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #222; color: #fff; padding: 12px 20px; border-radius: 30px; font-size: 14px; z-index: 2000; width: max-content; max-width: 90%; text-align: center; }
+.toast.error { background: var(--danger); }
+.btn.small { white-space: nowrap; }
+@media (max-width: 480px) { header .logo-text { font-size: 18px; } }
+.publish-bar { background: #fff3cd; color: #664d03; border: 1px solid #ffe69c; border-radius: 12px; padding: 14px; margin-top: 16px; text-align: center; font-weight: 600; font-size: 14px; }
+.publish-bar .btn { margin-top: 10px; }
+.preview-bar { background: #fff3cd; color: #664d03; padding: 10px 16px; text-align: center; font-size: 14px; font-weight: 600; }
+.preview { max-width: 100%; max-height: 90px; display: block; margin: 0 0 12px; border-radius: 8px; border: 1px solid #eee; }
+a.btn-link { display: inline-block; }
+.btn.off { background: #e0e0e0; color: #888; cursor: not-allowed; }
+.file-box { background: #f0f8ff; border: 1px dashed #9cc3ee; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+.file-box .hint { margin: 0 0 10px; }
+.file-box input:last-child { margin-bottom: 0; }
+#publishModal .modal-content { text-align: left; }
+#publishModal input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; }
+#publishModal details { margin-top: 14px; font-size: 14px; }
+.btn:disabled.gray { background: #bbb; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<template id="appTemplate">
+<div id="publicView">
+    <div class="preview-bar" id="previewBar" hidden>এটা প্রিভিউ। সবাই দেখতে পাবে প্রকাশ করার পর। <a href="#admin">ড্যাশবোর্ডে ফিরুন</a></div>
+    <header>
+        <div class="logo-container" id="logoArea">
+            <img id="logo" alt="" hidden>
+            <span class="logo-text" id="logoText"></span>
+        </div>
+    </header>
+    <div class="notice-container" id="noticeArea" hidden>
+        <div class="notice-scroll" id="scrollBox"><span class="notice-label">নোটিশ</span><div class="marquee-wrap"><div class="marquee-content" id="scrollText"></div></div></div>
+        <div class="notice-static" id="staticBox"><span class="notice-label teal">ঘোষণা</span><span id="staticText"></span></div>
+    </div>
+    <img id="banner" alt="Banner" class="hero-banner" hidden>
+    <main class="container">
+        <input type="search" id="search" class="search-box" placeholder="অ্যাপ বা গেম খুঁজুন..." aria-label="অ্যাপ বা গেম খুঁজুন">
+        <h2 class="section-title">Popular APK</h2>
+        <div class="grid" id="apkGrid"></div>
+        <div class="empty-msg" id="apkEmpty"></div>
+        <h2 class="section-title">Popular Game</h2>
+        <div class="grid" id="gameGrid"></div>
+        <div class="empty-msg" id="gameEmpty"></div>
+    </main>
+    <div class="modal" id="downloadModal" hidden>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="dlName">
+            <h3 id="dlName"></h3>
+            <div class="admin-message-box" id="dlMsg" hidden></div>
+            <ol class="install-steps" id="dlSteps">
+                <li>"APK ডাউনলোড / ইনস্টল" চাপলে APK ফাইল ডাউনলোড হবে।</li>
+                <li>ডাউনলোড শেষ হলে Chrome-এর Downloads থেকে APK ফাইলটি খুলুন।</li>
+                <li>ফোন অনুমতি চাইলে "Install unknown apps" চালু করুন।</li>
+                <li>Android-এর Install বোতাম চাপুন। ওয়েবসাইট থেকে অনুমতি ছাড়া APK স্বয়ংক্রিয়ভাবে ইনস্টল করা যায় না।</li>
+            </ol>
+            <a class="btn green" id="dlInstall" rel="noopener"></a>
+            <a class="btn chrome" id="dlPlay" target="_blank" rel="noopener"></a>
+            <button class="btn gray" id="dlClose" type="button">বন্ধ করুন</button>
+        </div>
+    </div>
+</div>
+
+<main class="login-wrap" id="loginView" hidden>
+    <div class="panel">
+        <h2>Admin Login</h2>
+        <form id="loginForm">
+            <label for="username">ইউজারনেম</label>
+            <input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+            <label for="password">পাসওয়ার্ড</label>
+            <input type="password" id="password" autocomplete="current-password" required>
+            <button class="btn" type="submit">লগইন করুন</button>
+        </form>
+        <p class="msg" id="msg" role="status"></p>
+        <a class="btn-link" href="#home">ওয়েবসাইটে ফিরে যান</a>
+    </div>
+</main>
+
+<div id="dashboard" hidden>
+    <header>
+        <span class="logo-text">Admin Dashboard</span>
+        <div class="header-actions">
+            <a class="btn small" href="#home">সাইট দেখুন</a>
+            <button class="btn small red" id="logoutBtn" type="button">Logout</button>
+        </div>
+    </header>
+    <main class="container">
+        <div class="publish-bar">
+            <span id="publishState"></span>
+            <button class="btn green" id="publishBtn" type="button">ওয়েবসাইটে প্রকাশ করুন</button>
+        </div>
+        <div class="stats">
+            <div class="stat"><strong id="totalCount">0</strong><span>মোট</span></div>
+            <div class="stat"><strong id="apkCount">0</strong><span>APK</span></div>
+            <div class="stat"><strong id="gameCount">0</strong><span>গেম</span></div>
+        </div>
+        <nav class="tabs">
+            <button class="tab active" type="button" data-tab="appsTab">অ্যাপ ও গেম</button>
+            <button class="tab" type="button" data-tab="noticeTab">নোটিশ</button>
+            <button class="tab" type="button" data-tab="siteTab">সাইট সেটিংস</button>
+        </nav>
+        <section id="appsTab" class="tab-page">
+            <div class="panel">
+                <h2 id="formTitle">নতুন অ্যাপ / গেম যোগ করুন</h2>
+                <form id="appForm" novalidate>
+                    <label for="appName">নাম</label>
+                    <input id="appName" maxlength="80">
+                    <div class="row">
+                        <div><label for="appCategory">ধরন</label><select id="appCategory"><option value="APK">APK</option><option value="Game">Game</option></select></div>
+                        <div><label for="appStatus">অবস্থা</label><select id="appStatus"><option value="active">Active (চালু)</option><option value="coming-soon">Coming Soon</option><option value="hidden">লুকানো</option></select></div>
+                        <div><label for="appVersion">ভার্সন (ঐচ্ছিক)</label><input id="appVersion" maxlength="20" placeholder="1.0.0"></div>
+                        <div><label for="appSize">সাইজ (ঐচ্ছিক)</label><input id="appSize" maxlength="20" placeholder="45 MB"></div>
+                    </div>
+                    <label for="appImageFile">ছবি (ফোন থেকে বাছুন)</label>
+                    <input type="file" id="appImageFile" accept="image/*" data-target="appImage" data-max="256">
+                    <input id="appImage" placeholder="অথবা ছবির লিংক https://..." aria-label="ছবির লিংক">
+                    <div class="file-box">
+                        <label for="appApkFile">অপশন ১: ইনস্টল ফাইল (.apk)</label>
+                        <input type="file" id="appApkFile" accept=".apk,application/vnd.android.package-archive">
+                        <input id="appLink" placeholder="অথবা APK লিংক https://..." aria-label="APK লিংক">
+                    </div>
+                    <div class="file-box">
+                        <label for="appPlayFile">অপশন ২: Chrome-এ খেলার ফাইল (.html বা .zip)</label>
+                        <p class="hint">শুধু HTML5 গেম ব্রাউজারে চলে। APK ফাইল ব্রাউজারে খেলা যায় না। বিশ্বস্ত গেম ফাইল দিন।</p>
+                        <input type="file" id="appPlayFile" accept=".html,.htm,.zip">
+                        <input id="appPlay" placeholder="অথবা অনলাইন গেমের লিংক https://..." aria-label="গেমের লিংক">
+                    </div>
+                    <label for="appMsg">ইন্সটল মেসেজ (ঐচ্ছিক)</label>
+                    <textarea id="appMsg" rows="3" maxlength="1000"></textarea>
+                    <div class="form-buttons">
+                        <button class="btn green" id="saveAppBtn" type="submit">যোগ করুন</button>
+                        <button class="btn gray" id="cancelEditBtn" type="button" hidden>এডিট বাতিল</button>
+                    </div>
+                </form>
+            </div>
+            <div class="panel">
+                <h2>সব অ্যাপ ও গেম</h2>
+                <input type="search" id="adminSearch" class="search-box" placeholder="নাম দিয়ে খুঁজুন...">
+                <div id="appList"></div>
+            </div>
+        </section>
+        <section id="noticeTab" class="tab-page" hidden>
+            <div class="panel">
+                <h2>নোটিশ সেটিংস</h2>
+                <form id="noticeForm">
+                    <label for="scrollNotice">চলমান নোটিশ</label><input id="scrollNotice" maxlength="300">
+                    <label for="staticNotice">স্থির ঘোষণা</label><input id="staticNotice" maxlength="300">
+                    <p class="hint">ঘর খালি রাখলে সেই নোটিশ দেখাবে না।</p>
+                    <button class="btn" type="submit">নোটিশ সেভ করুন</button>
+                </form>
+            </div>
+        </section>
+        <section id="siteTab" class="tab-page" hidden>
+            <div class="panel">
+                <h2>সাইট সেটিংস</h2>
+                <form id="siteForm" novalidate>
+                    <label for="siteName">সাইটের নাম</label><input id="siteName" maxlength="60">
+                    <label for="logoFile">লোগো</label>
+                    <input type="file" id="logoFile" accept="image/*" data-target="logoUrl" data-max="400">
+                    <input id="logoUrl" aria-label="লোগোর লিংক" placeholder="অথবা লোগোর লিংক">
+                    <label for="bannerFile">ব্যানার</label>
+                    <input type="file" id="bannerFile" accept="image/*" data-target="bannerUrl" data-max="1100">
+                    <input id="bannerUrl" aria-label="ব্যানারের লিংক" placeholder="অথবা ব্যানারের লিংক">
+                    <button class="btn" type="submit">সেভ করুন</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <div class="modal" id="publishModal" hidden>
+        <div class="modal-content" role="dialog" aria-modal="true">
+            <h3>ওয়েবসাইটে প্রকাশ</h3>
+            <label for="token"><b>Netlify টোকেন</b></label>
+            <input type="password" id="token" autocomplete="off" placeholder="টোকেন পেস্ট করুন">
+            <p class="hint" style="margin:6px 0 0"><a href="https://app.netlify.com/user/applications#personal-access-tokens" target="_blank" rel="noopener">টোকেন বানান</a> → New access token → Generate → কপি। কাউকে দেবেন না।</p>
+            <button class="btn green" id="publishNow" type="button">এখনই প্রকাশ করুন</button>
+            <p class="msg" id="publishMsg" role="status"></p>
+            <details>
+                <summary>টোকেন দিয়ে না হলে (ZIP উপায়)</summary>
+                <p>ZIP ডাউনলোড করে আনজিপ করুন, তারপর ভেতরের সব ফাইলসহ ফোল্ডারটি Netlify-র bdapk1 → Deploys পেজে আপলোড করুন।</p>
+                <button class="btn" id="zipBtn" type="button">website.zip ডাউনলোড</button>
+            </details>
+            <button class="btn gray" id="publishClose" type="button">বন্ধ করুন</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</template>
+
+<script type="application/json" id="siteData">{"updatedAt":0,"settings":{"siteName":"APK 1 BD","logoUrl":"https://i.postimg.cc/tCrK6fpL/4b3b641d-3838-4196-9444-9a9bb2afdb8f.png","bannerUrl":"https://i.postimg.cc/8cpYJdYZ/42d4aeda-4632-4c06-9714-2521c14739ad.png","scrollNotice":"আমাদের ওয়েবসাইটে আপনাকে স্বাগতম!","staticNotice":"সব অ্যাপ ও গেম ফ্রিতে ডাউনলোড করুন।"},"apps":[]}</script>
+<script id="appScript">
+(() => {
+"use strict";
+const LOGIN_HASH = "1405cdf5807a330cb162cf68bebe4dd9ea16541a75b688067d506c913cfcfdcb";
+const DRAFT_KEY = "apk1bd_draft";
+const NO_IMAGE = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150"><rect width="150" height="150" rx="24" fill="#eef2f7"/><text x="75" y="82" font-size="18" text-anchor="middle" fill="#8a94a6">No Image</text></svg>');
+
+const $ = id => document.getElementById(id);
+const published = JSON.parse($("siteData").textContent);
+const copy = value => JSON.parse(JSON.stringify(value));
+$("app").append($("appTemplate").content.cloneNode(true));
+
+// ব্রাউজারের স্টোরেজ বন্ধ থাকলেও সাইট যেন চলে
+function read(store, key) { try { return window[store].getItem(key); } catch { return null; } }
+function write(store, key, value) {
+    try { value === null ? window[store].removeItem(key) : window[store].setItem(key, value); return true; }
+    catch { return false; }
+}
+
+// অ্যাডমিনের অপ্রকাশিত পরিবর্তন (শুধু এই ব্রাউজারে)
+let draft = null;
+try { draft = JSON.parse(read("localStorage", DRAFT_KEY)); } catch { draft = null; }
+if (!draft || !Array.isArray(draft.apps) || !(draft.changedAt > published.updatedAt)) draft = null;
+const work = copy(draft || published);
+
+let isAdmin = read("sessionStorage", "apk1bd_admin") === "1";
+let editId = null;
+let toastTimer;
+
+function toast(text, isError = false) {
+    $("toast").textContent = text;
+    $("toast").className = isError ? "toast error" : "toast";
+    $("toast").hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $("toast").hidden = true, 4000);
+}
+
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}
+function isWebUrl(value) {
+    try { return ["https:", "http:"].includes(new URL(value).protocol); } catch { return false; }
+}
+const isImage = value => /^data:image\/(png|jpe?g|webp|gif);base64,/.test(value || "") || isWebUrl(value);
+function appImage(url, alt) {
+    const img = el("img");
+    img.alt = alt;
+    img.onerror = () => { img.onerror = null; img.src = NO_IMAGE; };
+    img.src = isImage(url) ? url : NO_IMAGE;
+    return img;
+}
+
+// ---------- গেম ফাইল ----------
+const MAX_UPLOAD = 100 * 1024 * 1024;
+const isOutside = value => /^https?:\/\//i.test(value || "");
+const isUploadPath = (value, folder) => new RegExp(`^${folder}/[^?#\\\\]+$`).test(value || "") && !value.split("/").includes("..");
+const validTarget = (value, folder) => (value.startsWith("https://") && isWebUrl(value)) || isUploadPath(value, folder);
+const mb = bytes => `${(bytes / 1048576).toFixed(1)} MB`;
+
+// অপ্রকাশিত ফাইল ফোনের ব্রাউজারে জমা থাকে
+const memory = new Map();
+let dbPromise;
+function fileDb() {
+    dbPromise ||= new Promise(resolve => {
+        try {
+            const request = indexedDB.open("apk1bd_files", 1);
+            request.onupgradeneeded = () => request.result.createObjectStore("files");
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => resolve(null);
+        } catch { resolve(null); }
+    });
+    return dbPromise;
+}
+async function dbRun(mode, action) {
+    const db = await fileDb();
+    if (!db) return undefined;
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction("files", mode);
+        const request = action(tx.objectStore("files"));
+        tx.oncomplete = () => resolve(request.result);
+        tx.onerror = tx.onabort = () => reject(tx.error);
+    });
+}
+const pending = new Set();
+async function keepFile(path, blob) {
+    memory.set(path, blob);
+    pending.add(path);
+    try { await dbRun("readwrite", store => store.put(blob, path)); return !!(await fileDb()); }
+    catch { return false; }
+}
+async function pendingFile(path) {
+    if (memory.has(path)) return memory.get(path);
+    try { return await dbRun("readonly", store => store.get(path)); } catch { return undefined; }
+}
+async function dropFile(path) {
+    memory.delete(path);
+    pending.delete(path);
+    try { await dbRun("readwrite", store => store.delete(path)); } catch {}
+}
+async function loadPending() {
+    try { for (const key of await dbRun("readonly", store => store.getAllKeys()) || []) pending.add(key); } catch {}
+}
+
+const safeName = name => name.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^[-.]+/, "").toLowerCase() || "file";
+
+// ZIP ফাইল খুলে HTML5 গেমের ফাইলগুলো বের করা
+async function unzip(file) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const view = new DataView(bytes.buffer);
+    let end = bytes.length - 22;
+    while (end >= 0 && view.getUint32(end, true) !== 0x06054b50) end--;
+    if (end < 0) throw new Error("ZIP ফাইলটি পড়া যায়নি।");
+    const count = view.getUint16(end + 10, true);
+    let at = view.getUint32(end + 16, true);
+    const entries = [];
+    let total = 0;
+    for (let i = 0; i < count; i++) {
+        if (at + 46 > bytes.length || view.getUint32(at, true) !== 0x02014b50) throw new Error("এই ধরনের ZIP পড়া যায় না।");
+        const flags = view.getUint16(at + 8, true), method = view.getUint16(at + 10, true);
+        const size = view.getUint32(at + 20, true), fullSize = view.getUint32(at + 24, true);
+        const nameLength = view.getUint16(at + 28, true);
+        const local = view.getUint32(at + 42, true);
+        const name = new TextDecoder().decode(bytes.subarray(at + 46, at + 46 + nameLength)).replace(/\\/g, "/");
+        at += 46 + nameLength + view.getUint16(at + 30, true) + view.getUint16(at + 32, true);
+        if (name.endsWith("/") || name.startsWith("__MACOSX/")) continue;
+        if (flags & 1 || ![0, 8].includes(method)) throw new Error("পাসওয়ার্ড দেওয়া বা অচেনা ধরনের ZIP চলবে না।");
+        total += fullSize;
+        if (total > MAX_UPLOAD) throw new Error("গেমটি ১০০ MB এর বেশি। লিংক ব্যবহার করুন।");
+        entries.push({ name, method, size, local });
+    }
+    const index = entries.filter(e => /(^|\/)index\.html$/i.test(e.name)).sort((a, b) => a.name.split("/").length - b.name.split("/").length)[0];
+    if (!index) throw new Error("ZIP এর ভেতরে index.html নেই।");
+    const root = index.name.slice(0, -"index.html".length);
+    const result = [];
+    for (const entry of entries) {
+        if (!entry.name.startsWith(root)) continue;
+        let name = entry.name.slice(root.length).replace(/[?#]/g, "-");
+        if (name.split("/").some(part => part === ".." || part === "")) continue;
+        if (entry === index) name = "index.html";
+        const start = entry.local + 30 + view.getUint16(entry.local + 26, true) + view.getUint16(entry.local + 28, true);
+        let blob = new Blob([bytes.subarray(start, start + entry.size)]);
+        if (entry.method === 8) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();
+        result.push({ name, blob });
+    }
+    return result;
+}
+
+// ফর্মে বাছা ফাইলগুলো জমা করে ঠিকানা বসায়
+async function takeFiles(data, id) {
+    const apk = $("appApkFile").files[0], game = $("appPlayFile").files[0];
+    const folder = `${id}-${Date.now().toString(36)}`;
+    const store = [];
+    if (apk) {
+        if (!/\.apk$/i.test(apk.name)) throw new Error("ইন্সটলের জন্য .apk ফাইল বাছুন।");
+        if (apk.size > MAX_UPLOAD) throw new Error("APK ১০০ MB এর বেশি। লিংক ব্যবহার করুন।");
+        data.link = `files/${folder}/${safeName(apk.name)}`;
+        data.size ||= mb(apk.size);
+        store.push([data.link, apk]);
+    }
+    if (game) {
+        let parts;
+        if (/\.zip$/i.test(game.name)) parts = await unzip(game);
+        else if (/\.html?$/i.test(game.name)) parts = [{ name: "index.html", blob: game }];
+        else throw new Error("ব্রাউজারে খেলার জন্য .html বা .zip ফাইল বাছুন।");
+        data.play = `play/${folder}/index.html`;
+        data.playFiles = parts.map(part => `play/${folder}/${part.name}`);
+        parts.forEach((part, i) => store.push([data.playFiles[i], part.blob]));
+    }
+    let saved = true;
+    for (const [path, blob] of store) saved = await keepFile(path, blob) && saved;
+    return saved;
+}
+
+// প্রকাশ করা সাইটে যে ফাইলগুলো থাকতে হবে
+function neededFiles() {
+    const paths = new Set();
+    for (const app of work.apps) {
+        if (isUploadPath(app.link, "files")) paths.add(app.link);
+        if (isUploadPath(app.play, "play")) (app.playFiles?.length ? app.playFiles : [app.play]).forEach(p => paths.add(p));
+    }
+    return [...paths];
+}
+
+// ---------- পাবলিক সাইট ----------
+const visibleData = () => isAdmin && draft ? work : published;
+
+function showPicture(img, url, onShow) {
+    img.hidden = true;
+    onShow(false);
+    img.onload = () => { img.hidden = false; onShow(true); };
+    img.onerror = () => { img.hidden = true; onShow(false); };
+    if (isImage(url)) img.src = url; else img.removeAttribute("src");
+}
+
+function renderPublic() {
+    const { settings: s } = visibleData();
+    $("previewBar").hidden = !(isAdmin && draft);
+    $("logoText").textContent = s.siteName;
+    $("logo").alt = s.siteName;
+    showPicture($("logo"), s.logoUrl, shown => $("logoText").hidden = shown);
+    showPicture($("banner"), s.bannerUrl, () => {});
+    $("scrollText").textContent = s.scrollNotice;
+    $("staticText").textContent = s.staticNotice;
+    $("scrollBox").hidden = !s.scrollNotice;
+    $("staticBox").hidden = !s.staticNotice;
+    $("noticeArea").hidden = !s.scrollNotice && !s.staticNotice;
+    renderCards();
+}
+
+function makeCard(app) {
+    const soon = app.status === "coming-soon";
+    const card = el("div", "card");
+    if (soon) card.append(el("div", "coming-soon-badge", "Coming Soon"));
+    const body = el("div", "card-body");
+    const meta = [app.version && `v${app.version}`, app.size].filter(Boolean).join(" • ") || app.category;
+    const button = el("button", "btn", soon ? "Coming Soon" : "Install / Play");
+    button.type = "button";
+    button.disabled = soon;
+    button.onclick = () => openDownload(app);
+    body.append(el("div", "card-title", app.name), el("div", "card-meta", meta), button);
+    card.append(appImage(app.image, app.name), body);
+    return card;
+}
+
+function renderCards() {
+    const term = $("search").value.trim().toLowerCase();
+    for (const [category, grid, empty, label] of [["APK", $("apkGrid"), $("apkEmpty"), "APK"], ["Game", $("gameGrid"), $("gameEmpty"), "গেম"]]) {
+        const list = visibleData().apps.filter(a => a.status !== "hidden" && a.category === category && a.name.toLowerCase().includes(term));
+        grid.replaceChildren(...list.map(makeCard));
+        empty.hidden = list.length > 0;
+        empty.textContent = term ? "কিছু পাওয়া যায়নি।" : `কোনো ${label} এখনো যোগ করা হয়নি।`;
+    }
+}
+
+function setOption(anchor, target, label, missing) {
+    anchor.className = `${anchor.id === "dlPlay" ? "btn chrome" : "btn green"}${target ? "" : " off"}`;
+    anchor.textContent = target ? label : missing;
+    anchor.removeAttribute("download");
+    anchor.removeAttribute("target");
+    anchor.removeAttribute("href");
+    if (target) {
+        const resolved = new URL(isOutside(target) ? target : urlPath(target), location.href);
+        anchor.href = resolved.href;
+        anchor.target = "_blank";
+        anchor.rel = "noopener";
+        // একই সাইটে থাকা APK ফাইলটি ডাউনলোড হিসেবে সেভ হবে।
+        if (anchor.id === "dlInstall" && !isOutside(target)) {
+            anchor.download = target.split("/").pop() || "app.apk";
+        }
+    }
+    // প্রকাশের আগে আপলোড করা ফাইল সার্ভারে থাকে না।
+    anchor.onclick = event => {
+        if (target && isAdmin && draft && pending.has(target)) {
+            event.preventDefault();
+            toast("ফাইলটি প্রকাশ করার পর কাজ করবে।");
+        }
+    };
+}
+
+function openDownload(app) {
+    const link = app.link && (validTarget(app.link, "files") || isWebUrl(app.link)) ? app.link : "";
+    const play = app.play && (validTarget(app.play, "play") || isWebUrl(app.play)) ? app.play : "";
+    $("dlName").textContent = app.name;
+    $("dlMsg").textContent = app.installMsg || "";
+    $("dlMsg").hidden = !app.installMsg;
+    setOption($("dlInstall"), link, "① APK ডাউনলোড / ইনস্টল", "① APK ফাইল নেই");
+    setOption($("dlPlay"), play, "② Chrome-এ খুলুন / খেলুন", "② ব্রাউজারের লিংক নেই");
+    $("dlSteps").hidden = !link;
+
+    // Android ফোনে Chrome-এ খোলার চেষ্টা; Chrome না থাকলে সাধারণ লিংক খুলবে।
+    if (play && /Android/i.test(navigator.userAgent)) {
+        const url = new URL($("dlPlay").href);
+        if (url.protocol === "https:" || url.protocol === "http:") {
+            $("dlPlay").onclick = event => {
+                if (isAdmin && draft && pending.has(app.play)) {
+                    event.preventDefault();
+                    toast("ফাইলটি প্রকাশ করার পর কাজ করবে।");
+                    return;
+                }
+                event.preventDefault();
+                const fallback = url.href;
+                const intent = `intent://${url.host}${url.pathname}${url.search}${url.hash}#Intent;scheme=${url.protocol.slice(0, -1)};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
+                window.location.href = intent;
+            };
+        }
+    }
+    $("downloadModal").hidden = false;
+}
+
+// ---------- ড্যাশবোর্ড ----------
+function saveDraft(message) {
+    work.changedAt = Date.now();
+    draft = work;
+    const stored = write("localStorage", DRAFT_KEY, JSON.stringify(work));
+    renderDashboard();
+    toast(stored ? message : "ফোনে সেভ রাখা যায়নি। পেজ বন্ধ করার আগে প্রকাশ করুন।", !stored);
+}
+
+function renderDashboard() {
+    $("publishState").textContent = draft
+        ? "নতুন পরিবর্তন আছে। সবাইকে দেখাতে প্রকাশ করুন।"
+        : "যোগ বা বদল করার পর এই বাটনে চাপ দিয়ে প্রকাশ করুন।";
+    $("totalCount").textContent = work.apps.length;
+    $("apkCount").textContent = work.apps.filter(a => a.category === "APK").length;
+    $("gameCount").textContent = work.apps.filter(a => a.category === "Game").length;
+
+    const term = $("adminSearch").value.trim().toLowerCase();
+    const list = work.apps.filter(a => a.name.toLowerCase().includes(term));
+    if (!list.length) {
+        $("appList").replaceChildren(el("p", "hint", term ? "কিছু পাওয়া যায়নি।" : "কোনো অ্যাপ যোগ করা নেই।"));
+        return;
+    }
+    $("appList").replaceChildren(...list.map(app => {
+        const item = el("div", "admin-app-item");
+        const info = el("div", "info");
+        const [label, cls] = { "coming-soon": ["Coming Soon", "status-badge soon"], "hidden": ["লুকানো", "status-badge hidden-app"] }[app.status] || ["Active", "status-badge"];
+        info.append(el("strong", "", app.name), el("span", cls, label), el("small", "", app.category));
+        const actions = el("div", "actions");
+        const edit = el("button", "btn small yellow", "Edit");
+        edit.type = "button";
+        edit.onclick = () => startEdit(app);
+        // দুইবার চাপলে ডিলিট, ভুল করে যেন মুছে না যায়
+        const remove = el("button", "btn small red", "Delete");
+        remove.type = "button";
+        remove.onclick = () => {
+            if (remove.dataset.sure !== "1") {
+                remove.dataset.sure = "1";
+                remove.textContent = "নিশ্চিত? আবার চাপুন";
+                setTimeout(() => { remove.dataset.sure = ""; remove.textContent = "Delete"; }, 4000);
+                return;
+            }
+            work.apps = work.apps.filter(a => a.id !== app.id);
+            if (editId === app.id) resetForm();
+            saveDraft("ডিলিট হয়েছে।");
+        };
+        actions.append(edit, remove);
+        item.append(appImage(app.image, ""), info, actions);
+        return item;
+    }));
+}
+
+const FIELDS = { name: "appName", category: "appCategory", status: "appStatus", version: "appVersion", size: "appSize", image: "appImage", link: "appLink", installMsg: "appMsg", play: "appPlay" };
+
+function startEdit(app) {
+    editId = app.id;
+    for (const [key, id] of Object.entries(FIELDS)) $(id).value = app[key] || "";
+    for (const id of ["appImageFile", "appApkFile", "appPlayFile"]) $(id).value = "";
+    $("formTitle").textContent = `এডিট: ${app.name}`;
+    $("saveAppBtn").textContent = "পরিবর্তন সেভ করুন";
+    $("cancelEditBtn").hidden = false;
+    $("formTitle").scrollIntoView({ block: "center" });
+}
+
+function resetForm() {
+    editId = null;
+    $("appForm").reset();
+    $("formTitle").textContent = "নতুন অ্যাপ / গেম যোগ করুন";
+    $("saveAppBtn").textContent = "যোগ করুন";
+    $("cancelEditBtn").hidden = true;
+}
+
+let saving = false;
+$("appForm").onsubmit = async event => {
+    event.preventDefault();
+    if (saving) return;
+    const data = {};
+    for (const [key, id] of Object.entries(FIELDS)) data[key] = $(id).value.trim();
+    const hasApk = $("appApkFile").files.length > 0, hasGame = $("appPlayFile").files.length > 0;
+    if (!data.name) return toast("নাম দিন।", true);
+    if (data.status === "active" && !data.link && !data.play && !hasApk && !hasGame) return toast("APK বা খেলার ফাইল অথবা লিংক দিন।", true);
+    if (!hasApk && data.link && !validTarget(data.link, "files")) return toast("APK লিংক https:// দিয়ে শুরু হতে হবে।", true);
+    if (!hasGame && data.play && !validTarget(data.play, "play")) return toast("গেমের লিংক https:// দিয়ে শুরু হতে হবে।", true);
+    if (data.image && !isImage(data.image)) return toast("ছবির লিংক সঠিক নয়।", true);
+    const targetId = editId;
+    const existing = work.apps.find(a => a.id === targetId);
+    const id = existing?.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    data.playFiles = existing && existing.play === data.play ? existing.playFiles || [] : [];
+    saving = true;
+    $("saveAppBtn").disabled = true;
+    try {
+        if (hasApk || hasGame) toast("ফাইল নেওয়া হচ্ছে...");
+        const stored = await takeFiles(data, id);
+        if (existing) Object.assign(existing, data);
+        else work.apps.push({ id, ...data });
+        resetForm();
+        saveDraft(existing ? "আপডেট হয়েছে। সবাইকে দেখাতে প্রকাশ করুন।" : "যোগ হয়েছে। সবাইকে দেখাতে প্রকাশ করুন।");
+        if (!stored) toast("ফাইল ফোনে জমা রাখা যায়নি। পেজ বন্ধ না করে এখনই প্রকাশ করুন।", true);
+        else if ((apkSize(data) || 0) > 25 * 1048576) toast("বড় ফাইল Netlify-র ফ্রি সীমা দ্রুত শেষ করে। বাইরের লিংক ভালো।", true);
+    } catch (error) {
+        toast(error.message || "ফাইল নেওয়া যায়নি।", true);
+    } finally {
+        saving = false;
+        $("saveAppBtn").disabled = false;
+    }
+};
+const apkSize = data => memory.get(data.link)?.size;
+
+// ফোন থেকে বাছা ছবি ছোট করে ওয়েবসাইটের ভেতরেই রাখা হয়
+document.querySelectorAll('input[type="file"][data-target]').forEach(input => input.onchange = () => {
+    const file = input.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+        const scale = Math.min(1, Number(input.dataset.max) / Math.max(img.width, img.height));
+        const canvas = el("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        $(input.dataset.target).value = canvas.toDataURL("image/webp", 0.82);
+        URL.revokeObjectURL(url);
+        toast("ছবি নেওয়া হয়েছে। এবার সেভ করুন।");
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); toast("ছবিটি পড়া যায়নি।", true); };
+    img.src = url;
+});
+
+function fillSettings() {
+    for (const key of Object.keys(work.settings)) if ($(key)) $(key).value = work.settings[key];
+}
+$("noticeForm").onsubmit = event => {
+    event.preventDefault();
+    for (const key of ["scrollNotice", "staticNotice"]) work.settings[key] = $(key).value.trim();
+    saveDraft("নোটিশ সেভ হয়েছে। সবাইকে দেখাতে প্রকাশ করুন।");
+};
+$("siteForm").onsubmit = event => {
+    event.preventDefault();
+    const siteName = $("siteName").value.trim(), logoUrl = $("logoUrl").value.trim(), bannerUrl = $("bannerUrl").value.trim();
+    if (!siteName) return toast("সাইটের নাম দিন।", true);
+    if ([logoUrl, bannerUrl].some(v => v && !isImage(v))) return toast("ছবির লিংক সঠিক নয়।", true);
+    Object.assign(work.settings, { siteName, logoUrl, bannerUrl });
+    saveDraft("সেটিংস সেভ হয়েছে। সবাইকে দেখাতে প্রকাশ করুন।");
+};
+
+// ---------- প্রকাশ: নতুন তথ্যসহ পুরো index.html বানানো ----------
+const snapshot = () => copy({ updatedAt: Date.now(), settings: work.settings, apps: work.apps });
+function buildSite(data) {
+    const json = JSON.stringify(data).replace(/</g, "\\u003c");
+    const title = `${work.settings.siteName} - Official App Store`.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const open = "<", end = "</";
+    return [
+        "<!DOCTYPE html>", '<html lang="bn">', "<head>", '<meta charset="UTF-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+        `<title>${title}</title>`,
+        `<style id="appStyle">${$("appStyle").textContent}</style>`, "</head>", "<body>",
+        '<div id="app"></div>', "",
+        `<template id="appTemplate">${$("appTemplate").innerHTML}</template>`, "",
+        `${open}script type="application/json" id="siteData">${json}${end}script>`,
+        `${open}script id="appScript">${$("appScript").textContent}${end}script>`,
+        "</body>", "</html>", ""
+    ].join("\n");
+}
+
+// ---------- এক বাটনে Netlify-তে প্রকাশ ----------
+const API = "https://api.netlify.com/api/v1";
+const SITE_NAME = location.hostname.endsWith(".netlify.app") ? location.hostname.split(".")[0] : "bdapk1";
+
+async function netlify(token, path, options = {}) {
+    let response;
+    try {
+        response = await fetch(API + path, { ...options, headers: { Authorization: `Bearer ${token}`, ...options.headers } });
+    } catch {
+        throw new Error("Netlify-তে সংযোগ হয়নি। ইন্টারনেট দেখুন, না হলে নিচের ZIP উপায় ব্যবহার করুন।");
+    }
+    if (response.status === 401) throw new Error("টোকেনটি ভুল অথবা মেয়াদ শেষ।");
+    if (!response.ok) throw new Error(`Netlify সমস্যা (${response.status})। কিছুক্ষণ পর আবার চেষ্টা করুন।`);
+    return response.json();
+}
+async function sha1(blob) {
+    const digest = await crypto.subtle.digest("SHA-1", await blob.arrayBuffer());
+    return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+}
+const urlPath = path => path.split("/").map(encodeURIComponent).join("/");
+
+async function publishOnline(token, progress) {
+    progress("সাইট খোঁজা হচ্ছে...");
+    const sites = await netlify(token, "/sites?filter=all&per_page=100");
+    const site = sites.find(s => s.name === SITE_NAME);
+    if (!site) throw new Error(`এই টোকেনের অ্যাকাউন্টে "${SITE_NAME}" সাইট নেই।`);
+
+    // আগে থেকে সাইটে থাকা ফাইল
+    const online = new Map((await netlify(token, `/sites/${site.id}/files`)).map(f => [f.path.replace(/^\//, "").toLowerCase(), f.sha]));
+    const data = snapshot();
+    const html = new Blob([buildSite(data)], { type: "text/html" });
+    const manifest = { "/index.html": await sha1(html) };
+    const uploads = new Map([[manifest["/index.html"], ["index.html", html]]]);
+
+    const needed = neededFiles();
+    for (let i = 0; i < needed.length; i++) {
+        const path = needed[i];
+        progress(`ফাইল প্রস্তুত হচ্ছে ${i + 1}/${needed.length}`);
+        const blob = await pendingFile(path);
+        if (blob) {
+            const hash = await sha1(blob);
+            manifest[`/${path}`] = hash;
+            uploads.set(hash, [path, blob]);
+        } else if (online.has(path.toLowerCase())) {
+            manifest[`/${path}`] = online.get(path.toLowerCase());
+        } else {
+            throw new Error(`ফাইল পাওয়া যায়নি: ${path.split("/").pop()}। অ্যাপটি এডিট করে ফাইল আবার বাছুন।`);
+        }
+    }
+
+    const deploy = await netlify(token, `/sites/${site.id}/deploys`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ files: manifest })
+    });
+    const required = deploy.required || [];
+    for (let i = 0; i < required.length; i++) {
+        const item = uploads.get(required[i]);
+        if (!item) throw new Error("একটি পুরোনো ফাইল Netlify-তে নেই। অ্যাপটি এডিট করে ফাইল আবার বাছুন।");
+        progress(`আপলোড হচ্ছে ${i + 1}/${required.length}...`);
+        await netlify(token, `/deploys/${deploy.id}/files/${urlPath(item[0])}`, {
+            method: "PUT", headers: { "Content-Type": "application/octet-stream" }, body: item[1]
+        });
+    }
+    progress("সাইট চালু হচ্ছে...");
+    for (let i = 0; i < 60; i++) {
+        const state = (await netlify(token, `/sites/${site.id}/deploys/${deploy.id}`)).state;
+        if (state === "ready") return data;
+        if (state === "error") throw new Error("Netlify প্রকাশ করতে পারেনি। আবার চেষ্টা করুন।");
+        await new Promise(resolve => setTimeout(resolve, 2000));
+    }
+    throw new Error("প্রকাশে বেশি সময় লাগছে। কয়েক মিনিট পর সাইট রিলোড করে দেখুন।");
+}
+
+$("publishBtn").onclick = () => {
+    $("token").value = read("sessionStorage", "apk1bd_token") || "";
+    $("publishMsg").textContent = "";
+    $("publishModal").hidden = false;
+};
+$("publishClose").onclick = () => $("publishModal").hidden = true;
+
+function publishMessage(text, ok = false) {
+    $("publishMsg").textContent = text;
+    $("publishMsg").className = ok ? "msg ok" : "msg";
+}
+let busy = false;
+async function whileBusy(task) {
+    if (busy) return;
+    busy = true;
+    const buttons = ["publishNow", "zipBtn", "publishClose"].map($);
+    buttons.forEach(b => b.disabled = true);
+    try { await task(); }
+    catch (error) { console.error(error); publishMessage(error.message || "সমস্যা হয়েছে।"); }
+    finally { busy = false; buttons.forEach(b => b.disabled = false); }
+}
+
+$("publishNow").onclick = () => whileBusy(async () => {
+    const token = $("token").value.trim();
+    if (!token) throw new Error("আগে Netlify টোকেন দিন।");
+    const data = await publishOnline(token, text => publishMessage(text, true));
+    write("sessionStorage", "apk1bd_token", token);
+    Object.assign(published, copy(data));
+    if (work.changedAt <= data.updatedAt) {
+        draft = null;
+        write("localStorage", DRAFT_KEY, null);
+        for (const path of [...pending]) await dropFile(path);
+    }
+    renderDashboard();
+    publishMessage("প্রকাশ হয়েছে! এখন সবাই দেখতে পাবে।", true);
+});
+
+// ---------- বিকল্প: সব ফাইলসহ ZIP ----------
+const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+async function makeZip(files) {
+    const parts = [], directory = [];
+    let offset = 0;
+    for (const [name, blob] of files) {
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        let crc = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) crc = CRC[(crc ^ bytes[i]) & 255] ^ (crc >>> 8);
+        crc = (crc ^ 0xffffffff) >>> 0;
+        const path = new TextEncoder().encode(name);
+        const header = (length, fields) => {
+            const view = new DataView(new ArrayBuffer(length));
+            for (const [at, size, value] of fields) size === 2 ? view.setUint16(at, value, true) : view.setUint32(at, value, true);
+            return view.buffer;
+        };
+        parts.push(header(30, [[0, 4, 0x04034b50], [4, 2, 20], [6, 2, 0x800], [12, 2, 33], [14, 4, crc], [18, 4, bytes.length], [22, 4, bytes.length], [26, 2, path.length]]), path, blob);
+        directory.push(header(46, [[0, 4, 0x02014b50], [4, 2, 20], [6, 2, 20], [8, 2, 0x800], [14, 2, 33], [16, 4, crc], [20, 4, bytes.length], [24, 4, bytes.length], [28, 2, path.length], [42, 4, offset]]), path);
+        offset += 30 + path.length + bytes.length;
+    }
+    const size = directory.reduce((sum, item) => sum + item.byteLength, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, size, true);
+    end.setUint32(16, offset, true);
+    return new Blob([...parts, ...directory, end.buffer], { type: "application/zip" });
+}
+
+$("zipBtn").onclick = () => whileBusy(async () => {
+    publishMessage("ZIP তৈরি হচ্ছে...", true);
+    const files = [["index.html", new Blob([buildSite(snapshot())])]];
+    for (const path of neededFiles()) {
+        let blob = await pendingFile(path);
+        if (!blob) {
+            const response = await fetch(new URL(urlPath(path), location.href)).catch(() => null);
+            if (!response?.ok) throw new Error(`ফাইল পাওয়া যায়নি: ${path.split("/").pop()}। অ্যাপটি এডিট করে ফাইল আবার বাছুন।`);
+            blob = await response.blob();
+        }
+        files.push([path, blob]);
+    }
+    const url = URL.createObjectURL(await makeZip(files));
+    const link = el("a");
+    link.href = url;
+    link.download = "website.zip";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    publishMessage("website.zip ডাউনলোড হচ্ছে। আনজিপ করে ফোল্ডারটি Netlify-র Deploys পেজে আপলোড করুন।", true);
+});
+
+// ---------- লগইন ও পেজ বদল ----------
+async function sha256(text) {
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
+}
+
+$("loginForm").onsubmit = async event => {
+    event.preventDefault();
+    $("msg").textContent = "";
+    if (!window.crypto?.subtle) { $("msg").textContent = "ওয়েবসাইটের https লিংক থেকে খুলে লগইন করুন।"; return; }
+    const name = $("username").value.trim().toLowerCase().split("@")[0];
+    if (await sha256(`${name}:${$("password").value}`) !== LOGIN_HASH) { $("msg").textContent = "ইউজারনেম বা পাসওয়ার্ড ভুল।"; return; }
+    isAdmin = true;
+    write("sessionStorage", "apk1bd_admin", "1");
+    $("loginForm").reset();
+    location.hash = "dashboard";
+    route();
+};
+
+$("logoutBtn").onclick = () => {
+    isAdmin = false;
+    write("sessionStorage", "apk1bd_admin", null);
+    write("sessionStorage", "apk1bd_token", null);
+    $("token").value = "";
+    resetForm();
+    location.hash = "admin";
+    route();
+};
+
+function route() {
+    const wantsAdmin = ["#admin", "#dashboard"].includes(location.hash);
+    if (wantsAdmin) history.replaceState(null, "", isAdmin ? "#dashboard" : "#admin");
+    $("publicView").hidden = wantsAdmin;
+    $("loginView").hidden = !(wantsAdmin && !isAdmin);
+    $("dashboard").hidden = !(wantsAdmin && isAdmin);
+    $("downloadModal").hidden = true;
+    $("publishModal").hidden = true;
+    if (!wantsAdmin) { $("toast").hidden = true; renderPublic(); }
+    else if (isAdmin) renderDashboard();
+    document.title = wantsAdmin ? (isAdmin ? "Admin Dashboard" : "Admin Login") : `${visibleData().settings.siteName} - Official App Store`;
+}
+addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
+
+// গোপন প্রবেশ: লোগোতে পরপর ৫ বার চাপ
+let taps = 0, tapTimer;
+$("logoArea").onclick = () => {
+    clearTimeout(tapTimer);
+    if (++taps >= 5) { taps = 0; location.hash = "admin"; }
+    else tapTimer = setTimeout(() => taps = 0, 1500);
+};
+
+$("dlClose").onclick = () => $("downloadModal").hidden = true;
+$("downloadModal").onclick = event => { if (event.target.id === "downloadModal") $("downloadModal").hidden = true; };
+$("search").oninput = renderCards;
+$("adminSearch").oninput = renderDashboard;
+$("cancelEditBtn").onclick = resetForm;
+document.querySelectorAll(".tab").forEach(tab => tab.onclick = () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
+    document.querySelectorAll(".tab-page").forEach(page => page.hidden = page.id !== tab.dataset.tab);
+});
+
+fillSettings();
+route();
+loadPending();
+})();
+</script>
+</body>
+</html>
